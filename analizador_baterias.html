@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identificador de Bacterias</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    
+    <header>
+        <h1>Identificación <span>Bacteriana</span></h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">Panel de Análisis Microbiológico</p>
+    </header>
+
+    <section>
+        <div class="tabla">
+            
+            <!-- Controles superiores (Selectores y Botones) -->
+            <div class="top-controls">
+                <div class="select-group">
+                    <label>Tinción de Gram</label>
+                    <select name="tincion_gram" id="tincion_gram" onchange="cambiarTabla()">
+                        <option value="">Seleccionar...</option>
+                        <option value="-">Gram negativo (-)</option>
+                        <option value="+">Gram positivo (+)</option>
+                    </select>
+                </div>
+
+                <div class="select-group">
+                    <label>Morfología</label>
+                    <!-- Morfología Gram Negativas -->
+                    <select name="morfologia_gram_negativas" id="gram_negativas">
+                        <option value="">Seleccionar...</option>
+                        <option value="cocos">Cocos</option>
+                        <option value="cocobacilo">Cocobacilos</option>
+                        <option value="diplococo">Diplococo</option>
+                        <option value="bacilo">Bacilos</option>
+                        <option value="espirilo">Espirilos</option>
+                        <option value="estreptobacilo">Estreptobacilos</option>
+                        <option value="vibrio">Vibrio</option>
+                        <option value="espiroqueta">Espiroquetas</option>
+                    </select>
+                    
+                    <!-- Morfología Gram Positivas (Oculta al inicio) -->
+                    <select name="morfologia_gram_positiva" id="gram_positiva" style="display: none;">
+                        <option value="">Seleccionar...</option>
+                        <option value="diplococo">Diplococos</option>
+                        <option value="cocoenracimo">Cocos en racimos</option>
+                        <option value="estreptococo">Estreptococos</option>
+                        <option value="bacilo">Bacilos</option>
+                        <option value="cocobacilo">Cocobacilos</option>
+                        <option value="estreptobacilo">Estreptobacilos</option>
+                        <option value="baciloempalizada">Bacilo empalizado</option>
+                        <option value="tetrada">Tetradas</option>
+                    </select>
+                </div>
+
+                <div class="buttons-group">
+                    <button onclick="analizarBacteria()">Analizar</button>
+                    <button onclick="location.reload()">Limpiar</button>
+                </div>
+            </div>
+
+            <!-- Tabla de Pruebas -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Prueba</th>
+                        <th>Resultado</th>
+                        <th>Lectura rápida / Interpretación</th>
+                    </tr>
+                </thead>
+
+                <!-- GRAM NEGATIVAS -->
+
+                <tbody>
+                    <tr id="fila_aislamiento">
+                        <td>Medio de aislamiento</td>
+                        <td>
+                            <select name="aislamiento" id="aislamiento">
+                                <option value="">Seleccionar</option>
+                                <option value="mac_rosado">MacConkey: Colonias Rosadas</option>
+                                <option value="mac_incoloro">MacConkey: Colonias incoloras</option>
+                                <option value="mac_rosa_grande">MacConkey: Colonias grandes rosadas y mucoides</option>
+                                <option value="mac_amarillo">MacConeky: Colonias amarillas</option>
+                                <option value="emb_verde">EMB: Brillo verde metálico</option>
+                                <option value="emb_incoloro">EMB: translúcido e incoloro</option>
+                                <option value="sangre_swarming"> Agar sangre: fenómeno de swarming</option>
+                                <option value="sangre_gris">Agar sangre: colonias grisáceas, húmedas y lisas</option>
+                                <option value="sangre_incoloro">Agar Sangre: transparentes e incoloras</option>
+                                <option value="sangre_negro">Agar sangre: incoloras con un centro negro intenso</option>
+                                <option value="xld_rojo">Agar XLD: colonias rojas o rosadas translúcidas sin centro negro</option>
+                                <option value="xld_negro">Agar XLD: colonias rojas con centro negro prominente</option>
+                                <option value="xld_amarillo">Agar XLD: colonias amarillas</option>
+                                <option value="manitol_amarillo">Manitol: Amarillo</option>
+                                <option value="manitol_rojo">Manitol: Rojo</option>
+                                <option value="manitol_sincreci">Manitol: Sin viraje de color</option>
+                                
+                            </select>
+                        </td>
+                        <td>
+                            <label><b>Aspecto del viraje del medio</b></label>
+                            <p>Anotar Aspecto físico del medio conforme el crecimiento de las colonias.</p>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr id="fila_tsi">
+                        <td>TSI (triple azúcar hierro)</td>
+                        <td>
+                            <label>Pico:</label>
+                            <select name="tsi_pico">
+                                <option value="">Seleccionar</option>
+                                <option value="K">K (alcalino)</option>
+                                <option value="A">A (ácido)</option>
+                            </select>
+                            <label>Fondo:</label>
+                            <select name="tsi_fondo">
+                                <option value="">Seleccionar</option>   
+                                <option value="K">K (alcalino)</option>
+                                <option value="A">A (ácido)</option>
+                            </select>
+                            <label>Gas:</label>
+                            <select name="tsi_gas">
+                                <option value="">Seleccionar</option>
+                                <option value="-">No</option>
+                                <option value="+">Sí</option>
+                            </select>
+                            <label>H2S:</label>
+                            <select name="tsi_h2s">
+                                <option value="">Seleccionar</option>
+                                <option value="-">No</option>
+                                <option value="+">Sí</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>K (rojo):</strong> Alcalino, no fermenta lactosa/sacarosa.</p>
+                            <p><strong>A (amarillo):</strong> Ácido, proceso de fermentación.</p>
+                            <p><strong>Gas:</strong> Presencia de burbujas o ruptura del agar.</p>
+                            <p><strong>H2S:</strong> Precipitado negro en el fondo.</p>
+                        </td>
+                    </tr>
+                    
+                    <tr id="fila_lia">
+                        <td>LIA (lisina hierro agar)</td>
+                        <td>
+                            <label>Pico:</label>
+                            <select name="lia_pico">
+                                <option value="">Seleccionar</option>
+                                <option value="K">K (alcalino)</option>
+                                <option value="A">A (ácido)</option>
+                                <option value="R">R (diseminación de lisina)</option>
+                            </select>
+                            <label>Fondo:</label>
+                            <select name="lia_fondo">
+                                <option value="">Seleccionar</option>
+                                <option value="K">K (alcalino)</option>
+                                <option value="A">A (ácido)</option>
+                            </select>
+                            <label>Gas:</label>
+                            <select name="lia_gas">
+                                <option value="">Seleccionar</option>
+                                <option value="-">No</option>
+                                <option value="+">Sí</option>
+                            </select>
+                            <label>H2S:</label>
+                            <select name="lia_h2s">
+                                <option value="">Seleccionar</option>
+                                <option value="-">No</option>
+                                <option value="+">Sí</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>K/K:</strong> Descarboxilación positiva.</p>
+                            <p><strong>K/A:</strong> Descarboxilación negativa.</p>
+                            <p><strong>R/A:</strong> Desaminación positiva.</p>
+                            <p><strong>H2S:</strong> Precipitado negro.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_mio">
+                        <td>MIO</td>
+                        <td> 
+                            <label>Movilidad:</label>
+                            <select name="mio_movilidad">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Negativo</option>
+                                <option value="+">Positivo</option>
+                            </select>
+                            <label>Indol:</label>
+                            <select name="mio_indol">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Negativo</option>
+                                <option value="+">Positivo</option>
+                            </select>
+                            <label>Ornitina:</label>
+                            <select name="mio_ornitina">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Negativo</option>
+                                <option value="+">Positivo</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Movilidad:</strong> Difusión de la coloración del medio.</p>
+                            <p><strong>Ornitina:</strong> Color púrpura (positivo), viraje amarillo (negativo).</p>
+                            <p><strong>Indol:</strong> Viraje amarillo/rojo con reactivo de Kovacs.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_citrato">
+                        <td>Citrato de Simmons</td>
+                        <td>
+                            <label>Color del medio:</label>
+                            <select name="citrato_medio">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Verde</option>
+                                <option value="+">Azul</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Azul:</strong> Utiliza amonio como única fuente de carbono.</p>
+                            <p><strong>Verde:</strong> No utiliza amonio como fuente de carbono.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_ureasa">
+                        <td>Ureasa</td>
+                        <td>
+                            <label>Color del medio:</label>
+                            <select name="ureasa_medio">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Amarillo</option>
+                                <option value="+">Rosa</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Rosa fucsia:</strong> Produce ureasa, descompone urea en amonio.</p>
+                            <p><strong>Amarillo:</strong> No produce ureasa, el medio permanece amarillo.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_onpg">
+                        <td>Prueba de ONPG</td>
+                        <td>
+                            <label>Color del medio:</label>
+                            <select name="onpg" id="onpg">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Negativo (sin viraje)</option>
+                                <option value="+">Positivo (amarillo)</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Positivo (+)</strong></p>
+                            <p>Fermentación tardía de lactosa típico de S. arizonae</p>
+
+                            <p><strong>Negativo (-)</strong></p>
+                            <p>No fermenta lactosa típico de S.choleraesuis</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_malonato">
+                        <td>Malonato</td>
+                        <td>
+                            <select name="malonato" id="malonato">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Negativo (verde)</option>
+                                <option value="+">Positivo (azul)</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Positivo Azul</strong></p>
+                            <p>Bacteria utiliza malonato para alcalinizar el medio utiliza NaOH</p>
+
+                            <p><strong>Negativo verde</strong></p>
+                            <p>Bacteria no utiliza el malonato para alcalinizar el medio</p>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <!-- GRAM POSITIVAS -->
+                <tbody>
+                    <tr id="fila_catalasa" style="display: none;">
+                        <td>Catalasa</td>
+                        <td>
+                            <select name="catalasa">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Negativo</option>
+                                <option value="+">Positivo</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Burbujeo inmediato:</strong> Diferencia Staphylococcus (+) de Streptococcus (-).</p>
+                        </td>
+                    </tr>
+                    
+                    <tr id="fila_coagulasa" style="display: none;">
+                        <td>Coagulasa</td>
+                        <td>
+                            <select name="coagulasa">
+                                <option value="">Seleccionar</option>
+                                <option value="-">Negativo</option>
+                                <option value="+">Positivo</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Formación de coágulo:</strong> Identificación para Staphylococcus aureus.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_hemolisis" style="display: none;">
+                        <td>Hemólisis (agar sangre)</td>
+                        <td>
+                            <select name="hemolisis">
+                                <option value="">Seleccionar</option>
+                                <option value="B">Beta</option>
+                                <option value="a">Alfa</option>
+                                <option value="Y">Gamma</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Beta:</strong> Lisis total (halo transparente).</p>
+                            <p><strong>Alfa:</strong> Lisis parcial (halo verdoso).</p>
+                            <p><strong>Gamma:</strong> Sin hemólisis.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_manitol_salado" style="display: none;">
+                        <td>Manitol Salado</td>
+                        <td>
+                            <label>Color del medio:</label>
+                            <select name="manitol_salado">
+                                <option value="">Seleccionar</option>
+                                <option value="+">Amarillo (+)</option>
+                                <option value="-">Rojo (-)</option>
+                            </select>
+                        </td>
+                        <td>
+                            <p><strong>Amarillo:</strong> Fermentación de manitol típico de S. aureus.</p>
+                            <p><strong>Rojo:</strong> No fermenta manitol.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_bacitracina" style="display: none;">
+                        <td>Bacitracina</td>
+                        <td>
+                            <label>
+                                <select name="bacitracina" id="bacitracina">
+                                    <option value="">Seleccionar</option>
+                                    <option value="R">Resistente (R)</option>
+                                    <option value="S">Sensible (S)</option>
+                                </select>
+                            </label>
+                        </td>
+                        <td>
+                            <p><strong>Prueba de sensibilidad</strong></p>
+                            <p>Disco de 0,04 UI de bacitracina para orientar la identificación de bacterias, sobre todo estreptococos beta-hemolíticos</p>
+                        </td>
+                    </tr>
+                    
+                    <tr id="fila_camp" style="display: none;">
+                        <td>Prueba de CAMP</td>
+                        <td>
+                            <label>
+                                <select name="camp" id="camp">
+                                    <option value="">Seleccionar</option>
+                                    <option value="+">Positivo</option>
+                                    <option value="-">Negativo </option>
+                                </select>
+                            </label>
+                        </td>
+                        <td>
+                            <p><strong>Factor CAMP</strong></p>
+                            <p>Proteína producida por S. agalactiae, este factor actúa junto con la B-hemolisina de una cepa de Staphylococcus aureus, aumentando la destrucción de los glóbulos rojos en el agar sangre.</p>
+                        </td>
+                    </tr>
+
+                    <tr id="fila_novobiocina" style="display: none;">
+                        <td>Novobiocina</td>
+                        <td>
+                            <label>
+                                <select name="novobiocina" id="novobiocina">
+                                    <option value="">Seleccionar</option>
+                                    <option value="R">Resistente (menor de 12 mm)</option>
+                                    <option value="S">Sensible (mayor de 16 mm)</option>
+                                </select>
+                            </label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        
+        <div class="resultados" id="resultado"></div>
+
+    </section>
+
+    <script src="js/datos.js"></script>
+</body>
+</html>
