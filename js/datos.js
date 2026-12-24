@@ -136,8 +136,8 @@ const enterobacterias = [
         nombre: "Salmonella enteritidis",
         tsi_pico: ["K"],
         tsi_fondo: ["A"],
-        tsi_gas: ["-"],
-        tsi_h2s: ["-"],
+        tsi_gas: ["-", "+"],
+        tsi_h2s: ["-", "+"],
         lia_pico: ["K"],
         lia_fondo: ["A"],
         lia_gas: ["-"],
@@ -1186,7 +1186,7 @@ function analizarBacteria() {
             divResultado.innerHTML += `
             <div style="background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
             <b> Coincidencias parecidas:</b><br>
-            <b>Múltiples bacterias coinciden con el mismo porcentaje. El sistema no puede diferenciarlas con los datos actuales, se recomienda realizar pruebas adicionales como: bacitracina, CAMP o Novobiocina para gram positivos, para gram negativos realizar todas la pruebas sin falta alguna como: ONPG y malonato para un diagnóstico definitivo.
+            <b>Múltiples bacterias coinciden con el mismo porcentaje. El sistema no puede diferenciarlas con los datos actuales, se recomienda realizar pruebas adicionales como: bacitracina, CAMP o Novobiocina para gram positivos, para gram negativos realizar todas la pruebas sin falta alguna como: ONPG, malonato y serotipificación para un diagnóstico definitivo.
             </div>`
         }
 
