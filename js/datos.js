@@ -139,7 +139,7 @@ const enterobacterias = [
         tsi_gas: ["-", "+"],
         tsi_h2s: ["-", "+"],
         lia_pico: ["K"],
-        lia_fondo: ["A"],
+        lia_fondo: ["A", "K"],
         lia_gas: ["-"],
         lia_h2s: ["-", "+"],
         mov: ["+"],
